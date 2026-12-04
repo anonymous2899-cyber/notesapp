@@ -39,7 +39,9 @@ def search():
     q = request.args.get("q", "")
     try:
         with get_db() as conn:
-            rows = conn.execute("SELECT title FROM notes WHERE title LIKE ?", (f"%{q}%",)).fetchall()
+            rows = conn.execute(
+                "SELECT title FROM notes WHERE title LIKE ?", (f"%{q}%",)
+            ).fetchall()
         return {"results": [row["title"] for row in rows]}
     except sqlite3.Error:
         app.logger.exception("search failed")
